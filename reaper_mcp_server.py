@@ -3831,7 +3831,9 @@ async def copy_selected_items() -> dict:
     Copy selected items to clipboard.
 
     """
-    return await reaper_call("Main_OnCommand", 40057, 0)  # Copy items
+    # 40698 "Edit: Copy items". Not 40057, which copies whatever has focus and so
+    # puts the selected TRACKS on the clipboard after a track action such as select_track.
+    return await reaper_call("Main_OnCommand", 40698, 0)
 
 
 @mcp.tool(annotations=ToolAnnotations(destructiveHint=True))
@@ -3840,7 +3842,9 @@ async def cut_selected_items() -> dict:
     Cut selected items to clipboard.
 
     """
-    return await reaper_call("Main_OnCommand", 40059, 0)  # Cut items
+    # 40699 "Edit: Cut items". Not 40059, which cuts whatever has focus and so can
+    # remove the selected TRACKS after a track action such as select_track.
+    return await reaper_call("Main_OnCommand", 40699, 0)
 
 
 @mcp.tool(annotations=ToolAnnotations(destructiveHint=False))

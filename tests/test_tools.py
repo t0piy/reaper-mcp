@@ -903,6 +903,21 @@ def test_create_project_makes_exactly_one_call_and_never_saves(reaper):
     assert reaper.calls == [("Main_OnCommand", [40023, 0])]
 
 
+def test_copy_selected_items_copies_items_whatever_has_focus(reaper):
+    """40057 copies whatever has focus, so after select_track it put the selected TRACK on
+    the clipboard and paste_items then inserted a duplicate track instead of the items.
+    40698 "Edit: Copy items" copies items only."""
+    run(srv.copy_selected_items())
+    assert reaper.calls == [("Main_OnCommand", [40698, 0])]
+
+
+def test_cut_selected_items_cuts_items_whatever_has_focus(reaper):
+    """40059 cuts whatever has focus, so after select_track it could remove the selected
+    TRACK. 40699 "Edit: Cut items" cuts items only."""
+    run(srv.cut_selected_items())
+    assert reaper.calls == [("Main_OnCommand", [40699, 0])]
+
+
 def test_create_bus_names_the_bus_with_correct_arity(reaper):
     """The bridge reads args[1] as the track, so a leading 0 shifted every argument.
 
